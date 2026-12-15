@@ -1,2 +1,1 @@
-// settings-init placeholder
-export{};
+export {};
