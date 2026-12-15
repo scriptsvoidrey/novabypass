@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0e0e0d"/>
   <title>Nova Bypass</title>
   <meta name="description" content="Fast link bypasser. Instant and simple.">
-  <link rel="stylesheet" href="/assets/main.BLQfBbeM.css">
-  <link rel="stylesheet" href="/assets/main.t96HHNt3.css">
+  <link rel="stylesheet" crossorigin href="/assets/main.t96HHNt3.css">
+  <link rel="stylesheet" crossorigin href="/assets/main.BLQfBbeM.css">
+  <script type="module" crossorigin src="/assets/main.CUs2G-Mg.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/settings-init.BTPKAm5g.js">
 </head>
 <body>
 <header class="topbar">
@@ -16,13 +19,41 @@
       <span class="brand-sub">Fast & free link bypass</span>
     </span>
   </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav class="nav-buttons" id="navMenu">
+    <a class="tos-btn" href="/"><span>Home</span></a>
+    <a class="tos-btn" href="/supported"><span>Supported</span></a>
+    <a class="tos-btn" href="/api-docs"><span>API Docs</span></a>
+    <a class="tos-btn" href="/pricing"><span>Pricing</span></a>
+    <a class="tos-btn" href="/key"><span>API Key</span></a>
+    <a class="tos-btn" href="/settings"><span>Settings</span></a>
+    <a class="tos-btn" href="/tos"><span>Terms</span></a>
+  </nav>
 </header>
-<main style="max-width:600px;margin:40px auto;padding:20px;text-align:center;">
-  <h1>Nova Bypass</h1>
-  <p>Clean version without ads or captcha.</p>
-  <p>To use the bypass, get a free 24h API key from the original service and paste it with the API Key button (when full UI is loaded).</p>
-  <p>Full static files are in the repo. This is a minimal placeholder while the complete deploy finishes.</p>
-  <p><a href="https://github.com/scriptsvoidrey/novabypass">GitHub repo</a></p>
+<main style="max-width:640px;margin:48px auto;padding:24px;text-align:center;font-family:system-ui,sans-serif;color:#e8e6e3">
+  <h1 style="font-size:2rem;margin-bottom:8px">Nova Bypass</h1>
+  <p style="color:#9a9893;margin-bottom:24px">Clean version · no ads · no captcha</p>
+  <div style="background:#1a1917;border:1px solid #2a2926;border-radius:12px;padding:24px;text-align:left">
+    <p style="margin:0 0 12px"><strong>Para que el bypass funcione:</strong></p>
+    <ol style="margin:0;padding-left:20px;color:#c8c6c1;line-height:1.6">
+      <li>Consigue una Free 24h key en el servicio original (baconbypass).</li>
+      <li>Pégala en el botón API Key de esta página (cuando el UI completo esté cargado).</li>
+      <li>Listo. Sin captcha ni anuncios.</li>
+    </ol>
+  </div>
+  <p style="margin-top:32px;font-size:13px;color:#6b6964">Repo: <a href="https://github.com/scriptsvoidrey/novabypass" style="color:#7dd3fc">github.com/scriptsvoidrey/novabypass</a></p>
+  <p style="font-size:13px;color:#6b6964">Vercel auto-deploys on every push to main.</p>
 </main>
+<script>
+document.getElementById("navToggle")?.addEventListener("click",()=>{
+  const nav=document.getElementById("navMenu");
+  const btn=document.getElementById("navToggle");
+  const open=nav.style.display==="flex";
+  nav.style.display=open?"none":"flex";
+  btn.setAttribute("aria-expanded",!open);
+});
+</script>
 </body>
 </html>
